@@ -2,36 +2,39 @@ class Solution {
 public:
     bool canMakeSubsequence(string s, string t) {
 
-        int n = s.length() ; 
-        int z = 0 ; 
-        int o = 0 ; 
+        int n = s.size() ; 
 
-        for( char ch: t ){
+        int m = t.size() ;
 
-            int oldz = z ; 
-            int oldo = o ; 
+        vector<int> pre(n + 1, m + 1) ; 
+        
+        vector<int> suf(n + 1, -1);
 
-            if( oldz < n && s[oldz] == ch ){
-                z = oldz + 1 ; 
-            }
+        pre[0] = 0;
 
-            int g = oldo ; 
-            
-            if( oldo < n && s[oldo] == ch ){
-                g = max( g , oldo + 1 ) ; 
-            }
-
-            if( oldz < n ){
-                g = max( g , oldz + 1 ) ; 
-            }
-
-            o = g ;
-
-            if( o == n ) return true ; 
+        for (int j = 0, k = 0; j < m && k < n; j++){
+            if (t[j] == s[k]){
+                pre[++k] = j + 1;
+            } 
         }
+            
 
-        bool ans = ( o == n ) ; 
+        suf[n] = m;
 
-        return ans ; 
+        for (int j = m - 1, k = n; j >= 0 && k > 0; j--){
+            if (t[j] == s[k - 1]){
+                suf[--k] = j;
+            } 
+        }
+           
+
+        for (int p = 0; p < n; p++){
+            if (pre[p] < suf[p + 1]) {
+                return true;
+            }
+        }
+        
+        return false;
+
     }
 };
